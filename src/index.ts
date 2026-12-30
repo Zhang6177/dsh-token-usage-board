@@ -122,6 +122,13 @@ class UsageIndex {
     this.ctx.effect(() => this.ctx.webServer.register({
       kind: 'prefix',
       path: this.config.apiPath,
+      // Read-only local analytics. The handler only answers GET/HEAD (POST is
+      // fenced with 405) and the server binds to loopback by default, so the
+      // route is admitted without a browser Peer. DSH >= 0.2 defaults new
+      // routes to `required`, which rejects the headless clean-profile smoke
+      // test (and any script) with 401; `anonymous` restores the pre-0.2
+      // behavior this plugin's release contract relies on.
+      auth: 'anonymous',
       handler: (req, res) => this.handle(req, res),
     }), 'token-usage-board: read-only API')
     this.ctx.effect(() => () => { void this.dispose() }, 'token-usage-board: local index lifecycle')

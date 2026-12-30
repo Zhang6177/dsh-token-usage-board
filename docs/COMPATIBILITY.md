@@ -11,6 +11,11 @@
 DeepSeek Harness 仍处于开发者预览阶段，后续版本可能包含不兼容改动。本插件只依赖以下公开接口：
 
 - Host：`sessionQuery`（`listSessions` / `readSession`，含 `inheritedEventCount`）、`session/event` 和 `webServer`；
+- `webServer` 路由显式声明 `auth: 'anonymous'`：统计接口为只读（仅 GET/HEAD，
+  POST 以 405 拒绝），服务器默认只绑定回环地址，且无头的 clean-profile 冒烟
+  测试需要在没有浏览器 Peer 的情况下访问接口。DSH 0.2 起新路由默认
+  `required`，会令这些请求返回 401，因此沿用 0.2 之前的匿名行为（官方
+  `dsh-host-authentication-token` 的连接路由同样使用 `anonymous`）；
 - Client：`sidebar.footer.action` 插槽（入口按钮），面板挂载到对话中栏
   （`[data-pane="conversation"]` / `[class*="centerCol"]`），与
   dsh-client-ui-task-board / cron-explorer 共用同一套「单占用中栏」互斥

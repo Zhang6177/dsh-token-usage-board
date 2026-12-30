@@ -26,6 +26,12 @@ Versioning while DeepSeek Harness remains in developer preview.
   `dsh.client.inject` instead of npm peers.
 - Node.js requirement aligned with DSH: `^24.22.3 || >=26.13.1`
   (Node 22 dropped upstream).
+- The read-only API route now declares `auth: 'anonymous'` explicitly.
+  DSH 0.2 changed `webServer.register` to default new routes to
+  `required`, which rejected the headless clean-profile smoke test
+  (and any script) with 401; `anonymous` restores the pre-0.2 behavior
+  the release contract relies on. The handler still only answers
+  GET/HEAD and the server binds to loopback by default.
 
 ### Fixed
 
