@@ -112,12 +112,13 @@ export function activityFromEvent(event: SessionEvent, state: CollectState = new
   return activity
 }
 
-export function summarizeSession(header: SessionHeader, events: readonly SessionEvent[], indexedAt = Date.now()): SessionSummary {
+export function summarizeSession(header: SessionHeader, events: readonly SessionEvent[], inheritedEventCount = 0, indexedAt = Date.now()): SessionSummary {
   // A forked child stores the parent's copied prefix in its own log. The
-  // durable fork boundary is header.seedLength; lifecycle markers such as
+  // durable fork boundary is the read snapshot's inheritedEventCount — the
+  // exact number of leading log events inherited from the parent (the header
+  // only carries the isSeeded boolean). Lifecycle markers such as
   // session/end-seed may be appended again whenever the child is resumed and
   // therefore cannot identify the child's original ownership boundary.
-  const firstOwnSeq = header.parentSession !== undefined ? (header.seedLength ?? 0) : 0
   const activities: ActivityRecord[] = []
   const summary: SessionSummary = {
     id: String(header.id),
@@ -129,8 +130,8 @@ export function summarizeSession(header: SessionHeader, events: readonly Session
     skills: {},
   }
   const state = newCollectState()
-  for (const event of events) {
-    if (event.seq < firstOwnSeq) continue
+  for (const [index, event] of events.entries()) {
+    if (index < inheritedEventCount) continue
     recordSessionMeta(summary, event)
     const activity = activityFromEvent(event, state)
     if (activity !== null) activities.push(activity)

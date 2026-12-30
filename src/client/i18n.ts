@@ -1,4 +1,4 @@
-import type { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
+import type { LocaleRuntime, LocaleSnapshot } from '@deepseek-ai/dsh-client-locale/client'
 import { useSyncExternalStore } from 'react'
 
 export type Language = 'zh' | 'en'
@@ -127,7 +127,7 @@ export type I18nKey = keyof typeof zh
 export const NS = 'token-usage-board'
 export const dictionaries: Record<Language, Dictionary> = { zh, en }
 
-declare module '@deepseek-ai/dsh-client-ui-slots' {
+declare module '@deepseek-ai/dsh-client-ui-slots/client' {
   interface LocaleNamespaceMap {
     'token-usage-board': I18nKey
   }
@@ -165,7 +165,7 @@ export function installLocale(locale: LocaleRuntime): () => void {
   }
 }
 
-const FALLBACK_SNAPSHOT = { active: 'zh', revision: 0 }
+const FALLBACK_SNAPSHOT: LocaleSnapshot = { active: 'zh', locales: [], revision: 0 }
 
 export function useLocale(): {
   lang: Language

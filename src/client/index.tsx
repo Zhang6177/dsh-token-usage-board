@@ -1,7 +1,9 @@
-import type { ClientContext } from '@deepseek-ai/dsh-client-runtime/client'
+import type { Context } from '@deepseek-ai/cordis'
 import type { LocaleRuntime } from '@deepseek-ai/dsh-client-locale/client'
-import type { PropsRuntime, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots'
+import type { PropsRuntime, SnapshotSelectorHook } from '@deepseek-ai/dsh-client-ui-slots/client'
 import type {} from '@deepseek-ai/dsh-client-ui-layout/client'
+// Type-only: the ctx.slots merge on the client root context.
+import type {} from '@deepseek-ai/dsh-client-ui-renderer/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import type { MouseEvent as ReactMouseEvent, ReactNode } from 'react'
@@ -566,7 +568,7 @@ function mountPanel(controller: PanelController): () => void {
   }
 }
 
-export function apply(ctx: ClientContext & { locale: LocaleRuntime }): void {
+export function apply(ctx: Context & { locale: LocaleRuntime }): void {
   const uninstallLocale = installLocale(ctx.locale)
   ctx.effect(() => uninstallLocale, 'token-usage-board: locale dictionaries')
   const style = document.createElement('style')

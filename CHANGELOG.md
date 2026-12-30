@@ -3,6 +3,35 @@
 All notable changes are documented here. This project follows Semantic
 Versioning while DeepSeek Harness remains in developer preview.
 
+## [0.4.0] - 2026-12-30
+
+### Changed
+
+- Adapted to DeepSeek Harness `0.4.0-rc.2` and declared via
+  `engines.dsh: ^0.4.0-rc.2` (the compatibility gate since DSH 0.2.1).
+- Client runtime moved to React 19 (`react` / `react-dom` `^19.3.1`,
+  `@types/react` `~19.3`); React stays external to the browser bundle.
+- `@deepseek-ai/dsh-client-runtime` was removed upstream: the client
+  plugin now types its context with `Context` from `@deepseek-ai/cordis`
+  and pulls the `ctx.slots` merge from
+  `@deepseek-ai/dsh-client-ui-renderer/client`.
+- Client package specifiers moved to the recommended `<package>/client`
+  form (`dsh-client-ui-slots/client`, locale, layout, sidebar).
+- Fork-prefix accounting: `SessionHeader.seedLength` was removed
+  upstream; the child-usage boundary now comes from
+  `sessionQuery.readSession().inheritedEventCount` (exact inherited
+  event count), skipping the inherited prefix by log position.
+- Peer dependencies narrowed to `@deepseek-ai/cordis`; the client-side
+  DSH packages are provided by the Profile's browser module table via
+  `dsh.client.inject` instead of npm peers.
+- Node.js requirement aligned with DSH: `^24.22.3 || >=26.13.1`
+  (Node 22 dropped upstream).
+
+### Fixed
+
+- Locale snapshot fallback now carries the full `LocaleSnapshot` shape
+  (`locales` list) expected by the current `dsh-client-locale`.
+
 ## [0.3.0] - 2026-09-03
 
 First public release.
